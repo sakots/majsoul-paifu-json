@@ -11,8 +11,10 @@ GUIをつけたくなった場合はTauriを選択します。
 
 ## 参考資料
 
-- [牌譜をファイルに保存するにゃ](https://wikiwiki.jp/majsoul-api/%E7%89%8C%E8%AD%9C%E3%82%92%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%81%AB%E3%82%83)
+- [牌譜をファイルに保存するにゃ](https://wikiwiki.jp/majsoul-api/%E7%89%8C%E8%AD%9C%E3%82%92%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%81%AB%E3%82%83) - 直接ブラウザ上で実行するのはできなくなってるかも
 - [downloadlogs](https://gist.githubusercontent.com/Equim-chan/875a232a2c1d31181df8b3a8704c3112/raw/a0533ae7a0ab0158ca9ad9771663e94b82b61572/downloadlogs.js)
+- [tensoul](https://github.com/Equim-chan/tensoul) - おそらく Mahjong AI Utilities のバックエンドで使われている。
+- [MJS.ts](https://github.com/HINATIR/MJS.ts) - この手のツールでは珍しく JP 版のアカウントを使えるとのこと
 
 ## 開発のサイクル
 
