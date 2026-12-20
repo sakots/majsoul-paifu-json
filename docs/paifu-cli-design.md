@@ -11,9 +11,10 @@
 3. イベントを天鳳形式へ変換する。席順、局順、赤牌、鳴き、立直、和了・流局、点数を保持する。変換に必要な情報が欠けている場合は推測で補わない。
 4. 変換がすべて成功した後に JSON を保存する。既存ファイルは上書きしない。入力不正、取得失敗、未対応形式、保存失敗は理由を標準エラー出力に出し、非ゼロで終了する。
 
-## 実装前に確認すること
+## 認証と取得経路
 
-- [雀魂 API Wiki の例](https://wikiwiki.jp/majsoul-api/%E7%89%8C%E8%AD%9C%E3%82%92%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E3%81%AB%E3%82%83) と [downloadlogs.js](https://gist.github.com/Equim-chan/875a232a2c1d31181df8b3a8704c3112) はブラウザでログイン済みのクライアントを使用する。[外部クライアントの例](https://github.com/MahjongRepository/mahjong_soul_api/blob/master/example.py) も認証を前提とする。Node.js 単体の取得方法やログイン不要での取得は未確認。実装前に、閲覧可能な日本版の共有牌譜1件を取得できる経路と認証要件を確認し、利用者向けの手順を確定する。ブラウザ内部の認証情報を抽出する設計にはしない。
+- 日本版の共有 URL はログイン済み Chrome で閲覧でき、書き出し結果の対局 ID を確認できた。専用プロファイルを使い、ログインは利用者がブラウザ内で行う。認証情報は読み出さない。
+- 外部スクリプトが変換した JSON では未対応イベントの欠落を検出できないため、取得した牌譜をプロジェクト管理の変換器で処理する。未対応イベントがあれば出力しない。非公開の牌譜応答を読み取る方式が[利用規約](https://mahjongsoul.com/terms_of_service)上許容されるかは未確認。
 - [mjai-reviewer の README](https://github.com/Equim-chan/mjai-reviewer#readme) は天鳳形式のローカル入力で対象プレイヤーの指定が必要としている。牌譜に全席のデータを保持し、README の利用例に席番号の指定を含める。
 - [Miai Riichi Viewer の公式手順](https://github.com/nanomena/miai-riichi-viewer#import-local-game-logs) では、デスクトップ版の **Game library → Bulk import** で、1対局を含む天鳳形式の JSON ファイルを選ぶ。取り込み後に対象席を選んでレビューを開始する。この手順を README に含める。推論エンジン Mikiri に直接渡す MJAI イベント列は出力しない。
 
