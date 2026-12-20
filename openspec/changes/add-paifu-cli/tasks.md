@@ -20,3 +20,11 @@
 ## 3. 受け入れ確認
 
 - [ ] 3.1 変更に対応するテストを実行し、CLI が保存した同じ JSON で Mortal（mjai-reviewer）と Miai Riichi Viewer の両方が同じ席のレビューを完了することを確認する。
+
+ローカルでの互換性確認: 同じ天鳳形式の合成 JSON（半荘設定・東1局のみ）を、西家（席番号 2）で両方の AI に読み込ませた。雀魂には接続していない。
+
+- Mortal: `mjai-reviewer 1.5.10` がレビューを完了し、HTML を出力した。東風戦設定はこのバージョンの Mortal レビューでは拒否された。
+- Miai: Riichi Viewer `0.93.build261219` の同梱ローカルサーバーをブラウザで利用し、完了状態・席番号 2・判断3件を確認した。Electron デスクトップの一括取り込みは未検証。
+- 再検証用: `~/.local/opt/majsoul-paifu-review/` に入力 `synthetic-hanchan.json`、Mortal の出力 `synthetic-mortal.html`、起動コマンド `mortal-review` と `miai-local` を保存。`mortal-review -i synthetic-hanchan.json -a 2` は同ディレクトリから実行し、Miai は `miai-local` 起動後に `http://127.0.0.1:8030/` で同じ JSON を入力して西家を選ぶ。
+
+製品 CLI が共有 URL から取得・保存したファイルでは未検証のため、3.1 は未完了。
