@@ -20,8 +20,9 @@ async function withOutput(run: (path: string) => Promise<void>) {
 }
 
 test('saves a matching synthetic replay without changing its events', () => withOutput(async path => {
-  await exportReplay(url, path, async () => replay);
-  assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), replay);
+  const source = '\uFEFF' + JSON.stringify(replay, null, 2) + '\r\n';
+  await exportReplay(url, path, async () => Buffer.from(source));
+  assert.equal(await readFile(path, 'utf8'), source);
 }));
 
 test('rejects invalid URLs before acquisition', () => withOutput(async path => {
@@ -31,16 +32,17 @@ test('rejects invalid URLs before acquisition', () => withOutput(async path => {
   await assert.rejects(readFile(path), { code: 'ENOENT' });
 }));
 
-test('does not save on acquisition failure, wrong match, or unsupported output', () => withOutput(async path => {
+test('does not save on acquisition failure, invalid JSON or wrong match', () => withOutput(async path => {
   await assert.rejects(exportReplay(url, path, async () => { throw new Error('取得失敗'); }), /取得失敗/);
-  for (const value of [{ ...replay, ref: 'wrong' }, { ...replay, name: ['東', '南', '西'] }, { ...replay, log: [] }, { ...replay, log: [[]] }]) {
-    await assert.rejects(exportReplay(url, path, async () => value), /牌譜/);
+  await assert.rejects(exportReplay(url, path, async () => Buffer.from('{"ref":')), /JSON/);
+  for (const value of [{ ref: 'wrong' }, null, {}]) {
+    await assert.rejects(exportReplay(url, path, async () => Buffer.from(JSON.stringify(value))), /対局 ID/);
   }
   await assert.rejects(readFile(path), { code: 'ENOENT' });
 }));
 
 test('does not overwrite an existing output', () => withOutput(async path => {
   await writeFile(path, 'keep');
-  await assert.rejects(exportReplay(url, path, async () => replay), { code: 'EEXIST' });
+  await assert.rejects(exportReplay(url, path, async () => Buffer.from(JSON.stringify(replay))), { code: 'EEXIST' });
   assert.equal(await readFile(path, 'utf8'), 'keep');
 }));
