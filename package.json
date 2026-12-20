@@ -1,0 +1,7 @@
+{
+  "name": "majsoul-paifu-json",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": { "test": "node --test test/*.test.ts" }
+}
