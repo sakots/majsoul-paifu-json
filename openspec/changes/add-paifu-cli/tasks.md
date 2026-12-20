@@ -27,4 +27,8 @@
 - Miai: Riichi Viewer `0.93.build261219` の同梱ローカルサーバーと Linux デスクトップ版の両方で、西家（席番号 2）のレビュー完了と判断3件を確認した。デスクトップ版では **Game library → Bulk import** で同じ `synthetic-hanchan.json` を選び、取り込み1件・重複0件・失敗0件を確認した。取り込んだ対局をライブラリから開いてレビューを実行した。Electron のサンドボックスは有効のまま使用した。
 - 再検証用: `~/.local/opt/majsoul-paifu-review/` に入力 `synthetic-hanchan.json`、Mortal の出力 `synthetic-mortal.html`、起動コマンド `mortal-review` と `miai-local` を保存。`mortal-review -i synthetic-hanchan.json -a 2` は同ディレクトリから実行し、Miai は `miai-local` 起動後に `http://127.0.0.1:8030/` で同じ JSON を入力して西家を選ぶ。
 
-製品 CLI が共有 URL から取得・保存したファイルでは未検証のため、3.1 は未完了。
+実牌譜での互換性確認: 以前 Chrome の S キーで保存した四麻半荘13局の `2026-12-19_Tournament_South.json`（対局 ID `261219-ba4e69e6-4061-4644-b5d3-089e76d1ca99`）を `exportReplay` に直接渡した。共有 URL との ID 照合が通り、保存ファイルは元ファイルとバイト単位で一致した。同じ保存ファイルで Mortal と Miai のローカルサーバーが西家（席番号 2）のレビューを完了し、Miai では224件の判断を確認した。
+
+再開時は、S キー対応スクリプトを有効にしたログイン済みブラウザを使い、`pnpm paifu 'https://game.mahjongsoul.com/?paipu=261219-ba4e69e6-4061-4644-b5d3-089e76d1ca99' paifu-check.json` を実行する。開いた牌譜で S キーを押し、今回書き出されたファイルのパスを端末に入力する。現在の CLI のブラウザ起動は Linux の `xdg-open` を使用するため、Windows ネイティブでこの手順を実行するには起動処理の対応が必要。現行実装の通し検証は Linux デスクトップで行える。
+
+製品 CLI 自体が共有 URL を開き、新規書き出しを保存したファイルでの受け入れ確認は未実施のため、3.1 は未完了。
